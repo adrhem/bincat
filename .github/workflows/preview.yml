@@ -47,8 +47,8 @@ jobs:
         run: |
           url=$(jq -r 'select(.type == "version-upload") | .preview_alias_url // empty' "$RUNNER_TEMP/wrangler-output.json")
           if [ -z "$url" ]; then
-            echo "::error::Sin URL de vista previa: activa Preview URLs del Worker bincat en Cloudflare."
+            echo "::error::No preview URL returned: enable Preview URLs for the bincat Worker in Cloudflare."
             exit 1
           fi
           gh pr comment "$PR" --edit-last --create-if-none \
-            --body "Vista previa: $url (commit ${SHA::7}). Solo para revisar: bincat.me no cambia."
+            --body "Preview: $url (commit ${SHA::7}). Review only — bincat.me is unchanged."
