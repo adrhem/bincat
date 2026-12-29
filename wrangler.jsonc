@@ -1,14 +1,19 @@
-/**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
- */
+// bincat.me: a Worker with only static assets (public/), no script. Requests to static assets are free.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "bincat",
-	"compatibility_date": "2025-05-06",
+	"compatibility_date": "2026-11-01",
 	"assets": {
-		"directory": "./public"
+		"directory": "./public",
+		"not_found_handling": "404-page"
 	},
+	// The Worker owns bincat.me (Cloudflare manages its DNS record on deploy). www.bincat.me is handled via CNAME/Redirect.
+	"routes": [
+		{ "pattern": "bincat.me", "custom_domain": true }
+	],
+	// Live traffic serves only on bincat.me; each PR gets its own workers.dev preview URL (.github/workflows/preview.yml).
+	"workers_dev": false,
+	"preview_urls": true,
 	"observability": {
 		"enabled": true
 	}
