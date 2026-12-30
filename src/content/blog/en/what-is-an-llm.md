@@ -104,13 +104,17 @@ In **Part 2**, we’ll look at why separating probabilistic work from determinis
 ## Transparency & resources
 
 - **Video version:** *Coming soon on YouTube* *(the link will be added here once published, generated from this article)*.
-- **Concept diagrams:** [`predict-en.svg`](/images/blog/what-is-an-llm/predict-en.svg) and [`yes-no-en.svg`](/images/blog/what-is-an-llm/yes-no-en.svg), hand-crafted editorial SVGs for this post.
+- **Concept diagrams:** [`predict-en.svg`](/images/blog/what-is-an-llm/predict-en.svg) and [`yes-no-en.svg`](/images/blog/what-is-an-llm/yes-no-en.svg), generated as editorial SVGs for this post.
 
 <details>
 <summary>Tools and prompts used for images and video</summary>
 
 - **Cover illustration** (`Nano Banana / image-generator`):
   > Minimalist editorial illustration in modern magazine style (similar to Stripe Press and The New Yorker editorial art), wide 16:9 composition, strictly no text, no letters, and no numbers anywhere in the image. On a clean warm off-white desk seen from a gentle elevated angle, a chaotic stack of loose paper invoices, scattered sticky notes, and folders on the left flows into an orderly sequence of neatly sorted index cards and structured document sheets in the center, linked by subtle emerald-teal dotted arcs (#2eae82 and #2f8574) suggesting pattern prediction. Resting slightly apart on the far right corner, clearly separate from the document flow, sits a classic charcoal-gray mechanical desk calculator with a small ceramic coffee cup beside it. Clean geometric shapes, soft matte paper grain texture, muted slate (#23252b), warm cream (#f7f5f0), emerald teal (#2eae82), and subtle terracotta accents. No glowing neon, no sci-fi brains, no robots, no typography or illegible text.
+- **Editorial SVG diagrams** (`Antigravity / Gemini` — final pass after splitting the original diagram and restyling):
+  > Simplify the mental-model diagram to use less text and split the concepts into two bilingual (ES/EN) editorial SVGs in a geometric Pictoline / print-vignette style (warm paper canvas `#f7f5f0`, bold `#1b1c20` outlines, solid offset shadows, emerald `#2eae82`, terracotta `#e05a3a`, and mustard `#f4c452` accents—no generic SaaS UI cards):
+  > 1. `predict-es.svg` / `predict-en.svg`: only the incomplete prompt → probability estimates for the next chunk of text → visual “no calculator” punchline with a crossed-out vector calculator icon.
+  > 2. `yes-no-es.svg` / `yes-no-en.svg`: two-column workweek filter (“YES, it shines here” vs. “DON’T trust blindly”) with 5 concise pairs, mini vector icons, and a bottom bar with the 10-second rule.
 - **YouTube video:** *Pending production (exact tool and prompt will be documented here once published)*.
 
 </details>

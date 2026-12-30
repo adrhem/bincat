@@ -104,13 +104,17 @@ En la **Parte 2** veremos por qué separar lo probabilístico de lo determinista
 ## Transparencia y recursos
 
 - **Versión en video:** *Próximamente en YouTube* *(se añadirá el enlace aquí en cuanto esté publicado, producido a partir de este artículo)*.
-- **Diagramas explicativos:** [`predict-es.svg`](/images/blog/what-is-an-llm/predict-es.svg) y [`yes-no-es.svg`](/images/blog/what-is-an-llm/yes-no-es.svg), creados en SVG editorial para este artículo.
+- **Diagramas explicativos:** [`predict-es.svg`](/images/blog/what-is-an-llm/predict-es.svg) y [`yes-no-es.svg`](/images/blog/what-is-an-llm/yes-no-es.svg), generados en SVG editorial para este artículo.
 
 <details>
 <summary>Ver herramientas y prompts usados en imágenes y video</summary>
 
 - **Imagen de portada** (`Nano Banana / image-generator`):
   > Minimalist editorial illustration in modern magazine style (similar to Stripe Press and The New Yorker editorial art), wide 16:9 composition, strictly no text, no letters, and no numbers anywhere in the image. On a clean warm off-white desk seen from a gentle elevated angle, a chaotic stack of loose paper invoices, scattered sticky notes, and folders on the left flows into an orderly sequence of neatly sorted index cards and structured document sheets in the center, linked by subtle emerald-teal dotted arcs (#2eae82 and #2f8574) suggesting pattern prediction. Resting slightly apart on the far right corner, clearly separate from the document flow, sits a classic charcoal-gray mechanical desk calculator with a small ceramic coffee cup beside it. Clean geometric shapes, soft matte paper grain texture, muted slate (#23252b), warm cream (#f7f5f0), emerald teal (#2eae82), and subtle terracotta accents. No glowing neon, no sci-fi brains, no robots, no typography or illegible text.
+- **Diagramas editoriales SVG** (`Antigravity / Gemini` — iteración final tras separar el diagrama original y cambiar el estilo):
+  > Simplifica el diagrama mental para que tenga menos texto y separa los conceptos en dos SVG editoriales bilingües (ES/EN) con estilo viñeta / Pictoline geométrico (fondo papel crema `#f7f5f0`, trazos gruesos `#1b1c20`, sombras sólidas desplazadas, paleta esmeralda `#2eae82`, terracota `#e05a3a` y mostaza `#f4c452`, nada de tarjetas genéricas de software):
+  > 1. `predict-es.svg` / `predict-en.svg`: solo la entrada incompleta → estimación de probabilidades de la siguiente pieza de texto → remate visual de «sin calculadora» con ilustración vectorial de calculadora tachada.
+  > 2. `yes-no-es.svg` / `yes-no-en.svg`: filtro semanal comparativo en dos columnas («SÍ brilla aquí» vs. «NO confíes a ciegas») con 5 tareas cortas, mini-íconos vectoriales y franja inferior con la regla rápida de 10 segundos.
 - **Video de YouTube:** *Pendiente de producción (se documentará herramienta y prompt exacto aquí en cuanto se publique)*.
 
 </details>
