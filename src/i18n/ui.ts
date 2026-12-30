@@ -8,6 +8,7 @@ export const SITE = {
   url: 'https://bincat.me',
   github: 'https://github.com/adrhem',
   linkedin: 'https://www.linkedin.com/in/adrhem/',
+  youtube: 'https://www.youtube.com/@bincatme',
 } as const;
 
 export const UI = {
