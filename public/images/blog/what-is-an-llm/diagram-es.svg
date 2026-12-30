@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="title-es desc-es">
+  <title id="title-es">Cómo predice un LLM y por qué eso define sus límites</title>
+  <desc id="desc-es">Diagrama que muestra cómo un modelo de lenguaje estima probabilidades para completar una frase en lugar de calcular, y cómo eso explica en qué tareas administrativas destaca y en cuáles falla.</desc>
+
+  <defs>
+    <style>
+      text { font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #2f8574; }
+      .title { font-size: 20px; font-weight: 700; fill: #18181b; }
+      .subtitle { font-size: 13px; fill: #52525b; }
+      .box-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; fill: #71717a; }
+      .prompt-text { font-size: 14px; font-weight: 600; fill: #18181b; }
+      .token-label { font-size: 13px; font-weight: 600; fill: #18181b; }
+      .token-pct { font-size: 12px; font-weight: 700; fill: #2f8574; }
+      .token-pct-muted { font-size: 12px; font-weight: 600; fill: #71717a; }
+      .note { font-size: 12px; fill: #52525b; }
+      .col-title-yes { font-size: 14px; font-weight: 700; fill: #1f6154; }
+      .col-title-no { font-size: 14px; font-weight: 700; fill: #9a3412; }
+      .item { font-size: 13px; fill: #27272a; }
+      .caption { font-size: 11.5px; fill: #71717a; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2f8574"/>
+    </marker>
+  </defs>
+
+  <!-- Card background -->
+  <rect x="1" y="1" width="918" height="518" rx="16" fill="#fafafa" stroke="#e4e4e7" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="eyebrow">MODELO MENTAL · PROBABILIDAD, NO CÁLCULO</text>
+  <text x="36" y="68" class="title">Un LLM completa patrones probables; no consulta una calculadora</text>
+  <text x="36" y="90" class="subtitle">Ante cualquier entrada, calcula qué pieza de texto encaja mejor a continuación según patrones aprendidos.</text>
+
+  <!-- Top flow: Input -> Probability distribution -->
+  <!-- Input box -->
+  <rect x="36" y="114" width="338" height="126" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="54" y="138" class="box-label">TU ENTRADA (CONTEXTO)</text>
+  <text x="54" y="168" class="prompt-text">«El total de las facturas de marzo</text>
+  <text x="54" y="189" class="prompt-text">que aparecen arriba es de</text>
+  <rect x="234" y="173" width="64" height="22" rx="5" fill="#2eae82" fill-opacity="0.14" stroke="#2eae82" stroke-dasharray="3 2"/>
+  <text x="249" y="189" font-size="13" font-weight="700" fill="#246a5c">¿...?</text>
+  <text x="303" y="189" class="prompt-text">»</text>
+  <text x="54" y="222" class="note">No suma importes: busca el texto más verosímil.</text>
+
+  <!-- Arrow -->
+  <line x1="384" y1="177" x2="430" y2="177" stroke="#2f8574" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Probability box -->
+  <rect x="442" y="114" width="442" height="126" rx="12" fill="#ffffff" stroke="#2eae82" stroke-width="1.5"/>
+  <text x="460" y="138" class="box-label">SIGUIENTE PIEZA MÁS PROBABLE (ESTIMACIÓN)</text>
+
+  <!-- Bar 1 -->
+  <text x="460" y="164" class="token-label">"$48,250.00"</text>
+  <rect x="590" y="152" width="220" height="14" rx="7" fill="#e4e4e7"/>
+  <rect x="590" y="152" width="128" height="14" rx="7" fill="#2eae82"/>
+  <text x="822" y="164" class="token-pct">42 %</text>
+
+  <!-- Bar 2 -->
+  <text x="460" y="191" class="token-label">"$48,520.00"</text>
+  <rect x="590" y="179" width="220" height="14" rx="7" fill="#e4e4e7"/>
+  <rect x="590" y="179" width="76" height="14" rx="7" fill="#5cc2ab"/>
+  <text x="822" y="191" class="token-pct-muted">26 %</text>
+
+  <!-- Bar 3 -->
+  <text x="460" y="218" class="token-label">"cerca de..."</text>
+  <rect x="590" y="206" width="220" height="14" rx="7" fill="#e4e4e7"/>
+  <rect x="590" y="206" width="44" height="14" rx="7" fill="#a1a1aa"/>
+  <text x="822" y="218" class="token-pct-muted">15 %</text>
+
+  <!-- Divider label -->
+  <line x1="36" y1="266" x2="884" y2="266" stroke="#e4e4e7" stroke-width="1.5"/>
+  <text x="36" y="290" class="box-label">CONSECUENCIA DIRECTA EN TU SEMANA</text>
+
+  <!-- Bottom left: YES -->
+  <rect x="36" y="304" width="412" height="174" rx="12" fill="#f0fdf9" stroke="#99e2cf" stroke-width="1.5"/>
+  <circle cx="58" cy="328" r="9" fill="#2eae82"/>
+  <path d="M53.5 328.2 L56.8 331.3 L62.8 325" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="333" class="col-title-yes">Donde el patrón ayuda (SÍ brilla)</text>
+
+  <text x="54" y="362" class="item">• Resumir hilos largos de correo o minutas caóticas.</text>
+  <text x="54" y="388" class="item">• Clasificar solicitudes, quejas o gastos en categorías.</text>
+  <text x="54" y="414" class="item">• Extraer datos de texto libre hacia una tabla limpia.</text>
+  <text x="54" y="440" class="item">• Redactar borradores, fórmulas o pasos iniciales.</text>
+  <text x="54" y="464" class="caption">Aquí existen muchas respuestas válidas y fáciles de revisar.</text>
+
+  <!-- Bottom right: NO -->
+  <rect x="472" y="304" width="412" height="174" rx="12" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+  <circle cx="494" cy="328" r="9" fill="#ea580c"/>
+  <path d="M490.5 324.5 L497.5 331.5 M497.5 324.5 L490.5 331.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <text x="512" y="333" class="col-title-no">Donde el patrón engaña (NO confíes a ciegas)</text>
+
+  <text x="490" y="362" class="item">• Sumar decenas de importes o cuadrar conciliaciones.</text>
+  <text x="490" y="388" class="item">• Validar fechas límite, impuestos o cifras exactas.</text>
+  <text x="490" y="414" class="item">• Asegurar hechos actuales o citas sin consultar fuente.</text>
+  <text x="490" y="440" class="item">• Recordar reglas de tu negocio que no le entregaste.</text>
+  <text x="490" y="464" class="caption">Aquí un error de un dígito suena plausible, pero rompe el proceso.</text>
+
+  <!-- Footer credit -->
+  <text x="36" y="502" class="caption">bincat.me · Serie de IA aplicada a procesos (Parte 1 de 12)</text>
+</svg>
