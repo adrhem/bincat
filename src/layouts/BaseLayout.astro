@@ -82,7 +82,7 @@ const rssHref = localePath(locale, '/rss.xml');
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1b1c20" media="(prefers-color-scheme: dark)" />
 
     <script is:inline>
       (() => {
@@ -115,7 +115,7 @@ const rssHref = localePath(locale, '/rss.xml');
                     'rounded-md px-2.5 py-1.5 text-sm font-medium',
                     isActive(item.match)
                       ? 'bg-brand-500/10 text-brand-600 dark:bg-brand-400/15 dark:text-brand-400'
-                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100',
+                      : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-surface-dark-elevated dark:hover:text-zinc-100',
                   ]}
                 >
                   {item.label}
@@ -132,7 +132,7 @@ const rssHref = localePath(locale, '/rss.xml');
             hreflang={otherLocale}
             aria-label={t.nav.switchLangLabel}
             title={t.nav.switchLangLabel}
-            class="rounded-md px-2 py-1.5 text-xs font-semibold tracking-wide text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            class="rounded-md px-2 py-1.5 text-xs font-semibold tracking-wide text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-surface-dark-elevated dark:hover:text-zinc-100"
           >
             {t.nav.switchLang}
           </a>
@@ -142,7 +142,7 @@ const rssHref = localePath(locale, '/rss.xml');
             type="button"
             aria-label={t.nav.toggleTheme}
             title={t.nav.toggleTheme}
-            class="cursor-pointer rounded-md p-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            class="cursor-pointer rounded-md p-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-surface-dark-elevated dark:hover:text-zinc-100"
           >
             <svg
               class="hidden h-4 w-4 dark:block"
