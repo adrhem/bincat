@@ -19,6 +19,7 @@ Por aquí iré publicando notas sobre:
 - **Ingeniería de software** en aplicaciones web y móviles.
 - **Proyectos de software libre** que construyo y uso a diario, como [Salem](/es/projects#salem) y [Capere](/es/projects#capere).
 - **Homelabs y self-hosting**: mantener tus propios servicios en hardware modesto sin entregarle todo a una cuenta en la nube.
+- **IA y LLMs**: su uso ético, realista y responsable, incluso para personas no técnicas.
 
 Sin CMS, sin rastreadores y sin un modal de newsletter asaltándote a media lectura. Solo archivos Markdown en un [repositorio público de Git](https://github.com/adrhem/bincat), compilados a HTML estático.
 

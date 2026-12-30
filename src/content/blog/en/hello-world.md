@@ -19,6 +19,7 @@ Going forward, I’ll use this space to write about:
 - **Software engineering** across web and mobile apps.
 - **Open-source tools** I build and maintain, like [Salem](/projects#salem) and [Capere](/projects#capere).
 - **Homelabs and self-hosting**—running your own services on modest hardware without handing everything over to a cloud account.
+- **AI and LLMs**—ethical, realistic and responsible ways to use them, even for non-technical people.
 
 No CMS, no tracking scripts and no newsletter modal ambushing you halfway down the page. Just plain Markdown files in a [public Git repository](https://github.com/adrhem/bincat), compiled into static HTML.
 
@@ -50,5 +51,3 @@ Before making the repository public, I audited and re-signed the Git history wit
 - **No direct pushes to `main`:** everything goes through a pull request with **squash and merge** only, branch deletion and force-pushes are blocked and branches are cleaned up automatically on merge.
 - **Required `check` workflow (`.github/workflows/ci.yml`):** runs `astro sync && tsc --noEmit`, `astro build` and a post-build `node --test` suite that checks generated routes, language attributes, manifest icons and broken internal links. It requires no secrets, so it works on external fork PRs too.
 - **Pinned GitHub Actions:** every third-party action is pinned to a full commit SHA with minimal `permissions`.
-
-Welcome to the shop.
