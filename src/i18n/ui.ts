@@ -13,7 +13,8 @@ export const SITE = {
 export const UI = {
   en: {
     siteTitle: 'Bincat',
-    siteDescription: 'Personal site, projects, and blog of Adrián HM — software engineer, open-source advocate, and homelab enthusiast.',
+    siteDescription:
+      'Personal site, projects and blog of Adrián HM — software engineer, open-source advocate and homelab tinkerer.',
     nav: {
       blog: 'Blog',
       projects: 'Projects',
@@ -25,37 +26,37 @@ export const UI = {
     home: {
       greeting: 'Hello! You found my shop of strange and wonderful things.',
       intro:
-        'I’m Adrián, a software engineer building for the web, mobile, and self-hosted homelabs. Open-source advocate, music lover, coffee drinker, and cat person.',
+        'I’m Adrián, a software engineer building for the web, mobile and self-hosted homelabs. Open-source advocate, music lover, coffee drinker and cat person.',
       ctaProjects: 'Explore projects',
       ctaAbout: 'More about me',
+      featuredProjects: 'Hand-made curated projects',
       latestPosts: 'Latest writing',
-      featuredProjects: 'Selected projects',
       viewAll: 'View all',
     },
     blog: {
       title: 'Blog',
-      subtitle: 'Notes on software engineering, open-source apps, homelabs, and things I build along the way.',
+      subtitle: 'Notes on software engineering, open-source apps, homelabs and whatever else breaks at 2 a.m.',
       backToBlog: '← Back to blog',
       rss: 'RSS feed',
       publishedOn: 'Published',
-      empty: 'No posts yet.',
+      empty: 'Nothing written yet. Check back after another cup of coffee.',
     },
     projects: {
       title: 'Projects',
-      subtitle: 'Open-source apps, self-hosted setups, and tools I build and use every day.',
-      source: 'Source code',
+      subtitle: 'Open-source apps, self-hosted setups and tools I actually build and use instead of paying another subscription.',
+      source: 'GitHub repository',
       website: 'Website',
       appStore: 'App Store',
     },
     about: {
       title: 'About',
-      subtitle: 'Software engineer, open-source believer, melophile, and homelab tinkerer.',
+      subtitle: 'Software engineer, open-source believer, melophile and homelab tinkerer.',
       whyBincatTitle: 'Why “bincat”?',
       findMeTitle: 'Elsewhere',
     },
     notFound: {
       title: 'Page not found',
-      message: 'Nothing here—just an empty binary and a curious cat.',
+      message: 'Nothing here—just a segfault waiting to happen and a curious cat.',
       backHome: 'Back to home',
     },
     footer: {
@@ -64,7 +65,8 @@ export const UI = {
   },
   es: {
     siteTitle: 'Bincat',
-    siteDescription: 'Sitio personal, proyectos y blog de Adrián HM — ingeniero de software, entusiasta del open-source y los homelabs.',
+    siteDescription:
+      'Sitio personal, proyectos y blog de Adrián HM — ingeniero de software, entusiasta del open-source y los homelabs.',
     nav: {
       blog: 'Blog',
       projects: 'Proyectos',
@@ -79,22 +81,22 @@ export const UI = {
         'Soy Adrián, ingeniero de software enfocado en web, móvil y homelabs self-hosted. Creyente del open-source, melómano, cafetero y fan de los gatos.',
       ctaProjects: 'Ver proyectos',
       ctaAbout: 'Más sobre mí',
+      featuredProjects: 'Proyectos artesanales curados a mano',
       latestPosts: 'Últimas entradas',
-      featuredProjects: 'Proyectos destacados',
       viewAll: 'Ver todo',
     },
     blog: {
       title: 'Blog',
-      subtitle: 'Notas sobre ingeniería de software, apps open-source, homelabs y cosas que voy construyendo.',
+      subtitle: 'Notas sobre ingeniería de software, apps open-source, homelabs y lo que se rompa a las 2 a. m.',
       backToBlog: '← Volver al blog',
       rss: 'Feed RSS',
       publishedOn: 'Publicado el',
-      empty: 'Aún no hay entradas.',
+      empty: 'Todavía no hay nada escrito. Vuelve después de otro café.',
     },
     projects: {
       title: 'Proyectos',
-      subtitle: 'Apps open-source, configuraciones self-hosted y herramientas que construyo y uso a diario.',
-      source: 'Código fuente',
+      subtitle: 'Apps open-source, configuraciones self-hosted y herramientas que prefiero construir a pagar otra suscripción.',
+      source: 'Repositorio en GitHub',
       website: 'Sitio web',
       appStore: 'App Store',
     },
@@ -106,7 +108,7 @@ export const UI = {
     },
     notFound: {
       title: 'Página no encontrada',
-      message: 'No hay nada por aquí: solo un binario vacío y un gato curioso.',
+      message: 'Por aquí no hay nada: solo un binario vacío y un gato curioso.',
       backHome: 'Volver al inicio',
     },
     footer: {

@@ -16,10 +16,10 @@ Durante años, `bincat.me` fue una sola página HTML estática con un par de enl
 
 Por aquí iré publicando notas sobre:
 
-- **Ingeniería de software** en web full-stack y desarrollo móvil (nativo, Flutter y React Native).
+- **Ingeniería de software** en web full-stack y desarrollo móvil.
 - **Proyectos open-source** que construyo y uso a diario, como [Salem](/es/projects#salem) y [Capere](/es/projects#capere).
-- **Homelabs y self-hosting**: mantener tus propios servicios en hardware modesto sin depender de una nube para todo.
+- **Homelabs y self-hosting**: mantener tus propios servicios en hardware modesto sin entregarle todo a una cuenta en la nube.
 
-Sin CMS, sin rastreadores y sin ventanas emergentes a media lectura. Solo archivos Markdown en un repositorio público de Git, compilados a HTML estático.
+Sin CMS, sin rastreadores y sin un modal de newsletter asaltándote a media lectura. Solo archivos Markdown en un repositorio público de Git, compilados a HTML estático.
 
 Bienvenido a la tienda.

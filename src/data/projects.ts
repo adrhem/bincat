@@ -9,6 +9,7 @@ export interface ProjectItem {
   githubUrl: string;
   websiteUrl?: string;
   appStoreUrl?: string;
+  featured?: boolean;
   tags: string[];
   summary: Record<Locale, string>;
   paragraphs: Record<Locale, string[]>;
@@ -16,21 +17,44 @@ export interface ProjectItem {
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'piggy-stash',
+    name: 'piggy-stash',
+    primaryUrl: 'https://github.com/adrhem/piggy-stash',
+    githubUrl: 'https://github.com/adrhem/piggy-stash',
+    featured: true,
+    tags: ['Debian', 'OpenZFS', 'Docker Compose', 'WireGuard', 'Homelab'],
+    summary: {
+      en: 'Self-hosted home server on one low-power node behind CGNAT.',
+      es: 'Servidor casero self-hosted en un solo nodo de bajo consumo detrás de CGNAT.',
+    },
+    paragraphs: {
+      en: [
+        'Reference implementation of a self-hosted home server running on a single low-power node behind CGNAT. Runs Vaultwarden, Immich, Jellyfin, Home Assistant and shared PostgreSQL via Docker Compose.',
+        'Combines two remote access routes (Cloudflare Tunnel and WireGuard through a VPS), host hardening with AppArmor and CrowdSec and layered OpenZFS plus encrypted offsite backups.',
+      ],
+      es: [
+        'Implementación de referencia de un servidor casero self-hosted sobre un solo nodo de bajo consumo detrás de CGNAT. Orquesta Vaultwarden, Immich, Jellyfin, Home Assistant y PostgreSQL compartido con Docker Compose.',
+        'Combina dos rutas de acceso remoto (Cloudflare Tunnel y WireGuard vía un VPS), endurecimiento con AppArmor y CrowdSec y respaldos en capas con OpenZFS más copias cifradas fuera de sitio.',
+      ],
+    },
+  },
+  {
     id: 'salem',
     name: 'Salem',
     primaryUrl: 'https://adrhem.github.io/salem/',
     websiteUrl: 'https://adrhem.github.io/salem/',
     appStoreUrl: 'https://apps.apple.com/app/id6847888261',
     githubUrl: 'https://github.com/adrhem/salem',
+    featured: true,
     tags: ['Swift', 'iOS / macOS', 'WebDAV', 'Subsonic', 'Navidrome'],
     summary: {
-      en: 'A music player for iPhone, iPad, and Mac built for self-hosted libraries.',
+      en: 'A music player for iPhone, iPad and Mac built for self-hosted libraries.',
       es: 'Reproductor de música para iPhone, iPad y Mac diseñado para librerías self-hosted.',
     },
     paragraphs: {
       en: [
-        'A music player for iPhone, iPad, and Mac built for people with large, well-tagged libraries on a server they control. Plays FLAC, ALAC, AAC, MP3, WAV, and AIFF with gapless playback, ReplayGain, and per-playlist shuffle and repeat rules.',
-        'Connects directly to any WebDAV or Subsonic server—including Navidrome—with no account, no analytics, and nothing in between. Free and open source.',
+        'A music player for iPhone, iPad and Mac built for people with large, well-tagged libraries on a server they control. Plays FLAC, ALAC, AAC, MP3, WAV and AIFF with gapless playback, ReplayGain and per-playlist shuffle and repeat rules.',
+        'Connects directly to any WebDAV or Subsonic server—including Navidrome—with no account, no analytics and nothing in between. Free and open source.',
       ],
       es: [
         'Un reproductor de música para iPhone, iPad y Mac hecho para quienes mantienen su propia librería bien etiquetada en un servidor propio. Reproduce FLAC, ALAC, AAC, MP3, WAV y AIFF con reproducción sin pausas, ReplayGain y reglas propias por playlist.',
@@ -52,32 +76,11 @@ export const PROJECTS: ProjectItem[] = [
     paragraphs: {
       en: [
         'A minimalist clipboard history for iOS. Save text and images from any app via the share sheet or paste directly, then copy them back with a single tap.',
-        'Built exclusively with native frameworks, featuring on-device OCR for saved images, pinned items, and automatic expiration—no network, no analytics, and no account.',
+        'Built exclusively with native frameworks, featuring on-device OCR for saved images, pinned items and automatic expiration—no network, no analytics and no account.',
       ],
       es: [
-        'Un historial de portapapeles minimalista para iOS. Guarda texto e imágenes desde cualquier app con el menú compartir o pegando directo, y vuelve a copiarlos con un solo toque.',
+        'Un historial de portapapeles minimalista para iOS. Guarda texto e imágenes desde cualquier app con el menú compartir o pegando directo y vuelve a copiarlos con un solo toque.',
         'Construido únicamente con frameworks nativos, incluye OCR en el dispositivo para imágenes guardadas, elementos fijados y expiración automática; sin red, sin analíticas y sin cuentas.',
-      ],
-    },
-  },
-  {
-    id: 'piggy-stash',
-    name: 'piggy-stash',
-    primaryUrl: 'https://github.com/adrhem/piggy-stash',
-    githubUrl: 'https://github.com/adrhem/piggy-stash',
-    tags: ['Debian', 'ZFS', 'Docker Compose', 'WireGuard', 'Homelab'],
-    summary: {
-      en: 'Self-hosted home server on one low-power node behind CGNAT.',
-      es: 'Servidor casero self-hosted en un solo nodo de bajo consumo detrás de CGNAT.',
-    },
-    paragraphs: {
-      en: [
-        'Reference implementation of a self-hosted home server running on a single low-power node behind CGNAT. Runs Vaultwarden, Immich, Jellyfin, Home Assistant, and shared PostgreSQL via Docker Compose.',
-        'Combines two remote access routes (Cloudflare Tunnel and WireGuard through a VPS), host hardening with AppArmor and CrowdSec, and layered ZFS plus encrypted offsite backups.',
-      ],
-      es: [
-        'Implementación de referencia de un servidor casero self-hosted sobre un solo nodo de bajo consumo detrás de CGNAT. Orquesta Vaultwarden, Immich, Jellyfin, Home Assistant y PostgreSQL compartido con Docker Compose.',
-        'Combina dos rutas de acceso remoto (Cloudflare Tunnel y WireGuard vía un VPS), endurecimiento con AppArmor y CrowdSec, y respaldos en capas con ZFS más copias cifradas fuera de sitio.',
       ],
     },
   },
@@ -94,7 +97,7 @@ export const PROJECTS: ProjectItem[] = [
     paragraphs: {
       en: [
         'Personalized multi-architecture Docker image (AMD64 and ARM64) packaging PostgreSQL 19 with pgvector and VectorChord, tailored for Immich and self-hosted homelabs.',
-        'Includes pinned versioned tags, automatic password generation on first start, and a documented upgrade path from PostgreSQL 18.',
+        'Includes pinned versioned tags, automatic password generation on first start and a documented upgrade path from PostgreSQL 18.',
       ],
       es: [
         'Imagen Docker multiarquitectura (AMD64 y ARM64) que empaqueta PostgreSQL 19 con pgvector y VectorChord, pensada para Immich y homelabs self-hosted.',
@@ -103,3 +106,5 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
 ];
+
+export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured);

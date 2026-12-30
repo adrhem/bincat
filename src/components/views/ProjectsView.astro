@@ -22,7 +22,7 @@ const t = UI[locale];
     </p>
   </header>
 
-  <div class="mt-8 grid gap-6 sm:grid-cols-2">
-    {PROJECTS.map((project) => <ProjectCard project={project} locale={locale} />)}
+  <div class="mt-8 divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+    {PROJECTS.map((project) => <ProjectCard project={project} locale={locale} variant="row" />)}
   </div>
 </BaseLayout>
