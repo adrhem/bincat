@@ -54,7 +54,8 @@ export const UI = {
     },
     notFound: {
       title: 'Page not found',
-      message: 'Nothing here—just a segfault waiting to happen and a curious cat.',
+      message:
+        'Technically a 404—though I’d rather blame 418 I’m a teapot. Either way, this page doesn’t exist and this server refuses to brew coffee.',
       backHome: 'Back to home',
     },
     footer: {
@@ -104,7 +105,8 @@ export const UI = {
     },
     notFound: {
       title: 'Página no encontrada',
-      message: 'Por aquí no hay nada: solo un binario vacío y un gato curioso.',
+      message:
+        'Técnicamente es un 404, aunque preferiría culpar al 418 I’m a teapot. Como sea, esta página no existe y este servidor se niega a preparar café.',
       backHome: 'Volver al inicio',
     },
     footer: {
