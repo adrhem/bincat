@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UI, formatDate, localePath, type Locale } from '../../i18n/ui';
+import { getBlogPosts, postSlug, type BlogEntry } from '../../utils/blog';
+
+interface Props {
+  locale: Locale;
+  entry: BlogEntry;
+}
+
+const { locale, entry } = Astro.props;
+const t = UI[locale];
+const { Content } = await render(entry);
+
+const slug = postSlug(entry);
+const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+const otherPosts = await getBlogPosts(otherLocale);
+const hasTranslation = otherPosts.some((candidate) => postSlug(candidate) === slug);
+const alternatePath = hasTranslation
+  ? localePath(otherLocale, `/blog/${slug}`)
+  : localePath(otherLocale, '/blog');
+---
+
+<BaseLayout
+  locale={locale}
+  title={entry.data.title}
+  description={entry.data.description}
+  alternatePath={alternatePath}
+  ogType="article"
+>
+  <article>
+    <header class="border-b border-zinc-200/80 pb-6 dark:border-zinc-800/80">
+      <a
+        href={localePath(locale, '/blog')}
+        class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
+      >
+        {t.blog.backToBlog}
+      </a>
+
+      <h1 class="mt-4 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+        {entry.data.title}
+      </h1>
+
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400">
+        <time datetime={entry.data.pubDate.toISOString()}>
+          {t.blog.publishedOn} {formatDate(entry.data.pubDate, locale)}
+        </time>
+        {
+          entry.data.tags.length > 0 && (
+            <div class="flex flex-wrap gap-1.5">
+              {entry.data.tags.map((tag) => (
+                <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-400">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="prose prose-zinc mt-8 max-w-none dark:prose-invert">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

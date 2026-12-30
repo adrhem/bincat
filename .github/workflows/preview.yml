@@ -1,6 +1,6 @@
 name: Preview
 
-# Each PR from this repository uploads public/ as a new Worker version without changing bincat.me,
+# Each PR from this repository builds dist/, uploads it as a new Worker version without changing bincat.me,
 # and comments/updates its preview URL on workers.dev (pr-<number>-bincat.<subdomain>.workers.dev).
 on:
   pull_request:
@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      ASTRO_TELEMETRY_DISABLED: 1
       PR: ${{ github.event.pull_request.number }}
       SHA: ${{ github.event.pull_request.head.sha }}
     steps:
@@ -28,14 +29,17 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
+          cache: npm
 
-      - run: node --test
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
 
       # A block scalar: in a plain one, the " #" of the message would start a YAML comment.
       - name: Upload preview version
         run: |
           WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler-output.json" \
-            npx --yes wrangler@4.165.0 versions upload --preview-alias "pr-$PR" --message "PR #$PR ${SHA::7}"
+            npx --no-install wrangler versions upload --preview-alias "pr-$PR" --message "PR #$PR ${SHA::7}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

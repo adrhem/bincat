@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BincatLogo from '../BincatLogo.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { PROJECTS } from '../../data/projects';
+import { UI, formatDate, localePath, type Locale } from '../../i18n/ui';
+import { getBlogPosts, postSlug } from '../../utils/blog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const posts = (await getBlogPosts(locale)).slice(0, 3);
+---
+
+<BaseLayout locale={locale}>
+  <section class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+    <BincatLogo
+      class="h-24 w-auto shrink-0 text-zinc-900 sm:h-28 dark:text-zinc-100"
+      label="Bincat logo"
+    />
+    <div class="space-y-3">
+      <h1 class="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+        {t.home.greeting}
+      </h1>
+      <p class="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {t.home.intro}
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href={localePath(locale, '/projects')}
+          class="inline-flex items-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400"
+        >
+          {t.home.ctaProjects}
+        </a>
+        <a
+          href={localePath(locale, '/about')}
+          class="inline-flex items-center rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+        >
+          {t.home.ctaAbout}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-16">
+    <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800/80">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        {t.home.latestPosts}
+      </h2>
+      <a
+        href={localePath(locale, '/blog')}
+        class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-6 text-sm text-zinc-500 dark:text-zinc-400">{t.blog.empty}</p>
+      ) : (
+        <ul class="mt-4 divide-y divide-zinc-200/70 dark:divide-zinc-800/70">
+          {posts.map((post) => (
+            <li class="py-4">
+              <a href={localePath(locale, `/blog/${postSlug(post)}`)} class="group block">
+                <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                  <h3 class="text-base font-semibold text-zinc-900 group-hover:text-brand-600 dark:text-zinc-100 dark:group-hover:text-brand-400">
+                    {post.data.title}
+                  </h3>
+                  <time
+                    datetime={post.data.pubDate.toISOString()}
+                    class="shrink-0 text-xs text-zinc-500 dark:text-zinc-400"
+                  >
+                    {formatDate(post.data.pubDate, locale)}
+                  </time>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {post.data.description}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <section class="mt-16">
+    <div class="flex items-baseline justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800/80">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        {t.home.featuredProjects}
+      </h2>
+      <a
+        href={localePath(locale, '/projects')}
+        class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
+      >
+        {t.home.viewAll} →
+      </a>
+    </div>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      {PROJECTS.map((project) => <ProjectCard project={project} locale={locale} compact />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BincatLogo from '../BincatLogo.astro';
+import SocialLinks from '../SocialLinks.astro';
+import { UI, localePath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+---
+
+<BaseLayout locale={locale} title={t.about.title} description={t.about.subtitle}>
+  <header class="border-b border-zinc-200/80 pb-6 dark:border-zinc-800/80">
+    <h1 class="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-50">
+      {t.about.title}
+    </h1>
+    <p class="mt-2 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      {t.about.subtitle}
+    </p>
+  </header>
+
+  <div class="prose prose-zinc mt-8 max-w-none dark:prose-invert">
+    {
+      locale === 'en' ? (
+        <>
+          <p>
+            Hi, I’m <strong>Adrián</strong>. I’ve been a software engineer for over a decade, spending most of my time
+            building full-stack web applications and mobile apps—native, Flutter, and React Native.
+          </p>
+          <p>
+            I strongly believe in open-source software and in owning the tools and data you rely on. A lot of what I
+            build outside of work starts from wanting something simple, fast, and respectful of the person using it—no
+            accounts, no unnecessary tracking, just software that does its job well.
+          </p>
+          <p>
+            When I’m not writing code, you’ll probably find me listening to music (I’m a bit of a music nerd), brewing
+            a cup of coffee, hanging out with cats, or tinkering with my homelab. Self-hosting is one of my favorite
+            rabbit holes—from Docker stacks and ZFS backups to keeping services running cleanly on modest hardware.
+          </p>
+
+          <h2>{t.about.whyBincatTitle}</h2>
+          <div class="not-prose my-5 flex items-center gap-4 rounded-xl border border-zinc-200/90 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <BincatLogo class="h-12 w-auto shrink-0 text-zinc-900 dark:text-zinc-100" />
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">bin</strong> comes from{' '}
+              <code class="rounded bg-zinc-200/70 px-1.5 py-0.5 text-xs dark:bg-zinc-800">binary</code>—the build
+              artifact you get when compiling a project—and{' '}
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">cat</strong> simply because I love cats.
+            </p>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>
+            Hola, soy <strong>Adrián</strong>. Soy ingeniero de software desde hace más de una década, enfocado
+            principalmente en desarrollo web (full-stack) y aplicaciones móviles —nativo, Flutter y React Native—.
+          </p>
+          <p>
+            Creo firmemente en el open-source y en mantener el control sobre tus herramientas y tus datos. Mucho de lo
+            que construyo nace de querer software sencillo, rápido y respetuoso con quien lo usa: sin cuentas
+            obligatorias ni rastreo innecesario, solo cosas que hacen bien su trabajo.
+          </p>
+          <p>
+            Fuera del trabajo soy melómano, disfruto mucho un buen café, me gustan los gatos y me apasionan los
+            homelabs. El self-hosting es uno de mis pasatiempos favoritos: desde armar servicios con Docker y
+            respaldos en ZFS hasta exprimir hardware modesto en casa.
+          </p>
+
+          <h2>{t.about.whyBincatTitle}</h2>
+          <div class="not-prose my-5 flex items-center gap-4 rounded-xl border border-zinc-200/90 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <BincatLogo class="h-12 w-auto shrink-0 text-zinc-900 dark:text-zinc-100" />
+            <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">bin</strong> nace de{' '}
+              <code class="rounded bg-zinc-200/70 px-1.5 py-0.5 text-xs dark:bg-zinc-800">binary</code> —el ejecutable
+              que sale al compilar un proyecto— y{' '}
+              <strong class="font-semibold text-zinc-900 dark:text-zinc-100">cat</strong> porque simplemente me gustan
+              los gatos.
+            </p>
+          </div>
+        </>
+      )
+    }
+  </div>
+
+  <section class="mt-10 border-t border-zinc-200/80 pt-6 dark:border-zinc-800/80">
+    <h2 class="text-sm font-semibold tracking-wide text-zinc-900 uppercase dark:text-zinc-100">
+      {t.about.findMeTitle}
+    </h2>
+    <div class="mt-4">
+      <SocialLinks rssHref={localePath(locale, '/rss.xml')} rssLabel={t.blog.rss} showLabels />
+    </div>
+  </section>
+</BaseLayout>
