@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SocialLinks from "../SocialLinks.astro";
+import { UI, localePath, type Locale } from "../../i18n/ui";
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+---
+
+<BaseLayout
+    locale={locale}
+    title={t.about.title}
+    description={t.about.subtitle}
+>
+    <header class="border-b border-zinc-200/80 pb-6 dark:border-zinc-800/80">
+        <h1 class="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl dark:text-zinc-100">
+            {t.about.title}
+        </h1>
+        <p class="mt-2 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {t.about.subtitle}
+        </p>
+    </header>
+
+    <div class="prose prose-zinc mt-8 max-w-none dark:prose-invert">
+        {locale === "en" ? (
+            <>
+                <p>
+                    Hi, I’m <strong>Adrián</strong>. I’ve been a software
+                    engineer for over a decade, spending most of my time
+                    building web applications and mobile apps.
+                </p>
+                <p>
+                    I strongly believe in open-source software and in owning the
+                    tools and data you rely on. A lot of what I build outside of
+                    work starts from wanting something simple, fast and
+                    respectful of the person using it—no mandatory accounts, no
+                    telemetry disguised as “experience improvements”, just
+                    software that does its job well.
+                </p>
+                <p>
+                    When I’m not writing code, you’ll probably find me listening
+                    to music (I’m a real music nerd), brewing a cup of coffee,
+                    hanging out with cats or tinkering with my homelab.
+                    Self-hosting is one of my favorite rabbit holes—from Docker
+                    stacks and OpenZFS (yes, the open-source one) backups to
+                    keeping services running cleanly on a shitty N100 mini PC.
+                </p>
+
+                <h2>{t.about.whyBincatTitle}</h2>
+                <p>
+                    <strong>bin</strong> comes from <code>binary</code>—the
+                    build artifact you get when compiling a project—and{" "}
+                    <strong>cat</strong> simply because I love cats.
+                </p>
+            </>
+        ) : (
+            <>
+                <p>
+                    Hola, soy <strong>Adrián</strong>. Ingeniero de software
+                    desde hace más de una década; paso la mayor parte del tiempo
+                    construyendo aplicaciones web y móviles.
+                </p>
+                <p>
+                    Creo firmemente en el software libre y en ser dueño de las
+                    herramientas y los datos de los que dependes. Mucho de lo
+                    que construyo fuera del trabajo nace de querer algo
+                    sencillo, rápido y respetuoso con quien lo usa: sin cuentas
+                    obligatorias ni telemetría disfrazada de «mejoras de
+                    experiencia», solo software que hace bien su trabajo.
+                </p>
+                <p>
+                    Cuando no estoy escribiendo código, probablemente me
+                    encuentres escuchando música (soy un auténtico mamador de la
+                    música), preparando café, pasando el rato con gatos o
+                    moviéndole a mi homelab. El self-hosting es uno de mis
+                    pasatiempos favoritos: desde apps corriendo en Docker y
+                    respaldos con OpenZFS (sí, la versión open-source) hasta
+                    mantener servicios corriendo estables en una baratija de
+                    Temu con procesador N100.
+                </p>
+
+                <h2>{t.about.whyBincatTitle}</h2>
+                <p>
+                    <strong>bin</strong> nace de <code>binary</code> —el
+                    ejecutable que sale al compilar un proyecto— y{" "}
+                    <strong>cat</strong> porque simplemente me gustan los gatos.
+                </p>
+            </>
+        )}
+    </div>
+
+    <section class="mt-10 border-t border-zinc-200/80 pt-6 dark:border-zinc-800/80">
+        <h2 class="text-sm font-semibold tracking-wide text-zinc-900 uppercase dark:text-zinc-100">
+            {t.about.findMeTitle}
+        </h2>
+        <div class="mt-4">
+            <SocialLinks
+                rssHref={localePath(locale, "/rss.xml")}
+                rssLabel={t.blog.rss}
+                showLabels
+            />
+        </div>
+    </section>
+</BaseLayout>

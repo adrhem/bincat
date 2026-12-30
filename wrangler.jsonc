@@ -1,10 +1,10 @@
-// bincat.me: a Worker with only static assets (public/), no script. Requests to static assets are free.
+// bincat.me: a Worker serving Astro's static build (dist/), no script. Requests to static assets are free.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "bincat",
 	"compatibility_date": "2026-11-01",
 	"assets": {
-		"directory": "./public",
+		"directory": "./dist",
 		"not_found_handling": "404-page"
 	},
 	// The Worker owns bincat.me (Cloudflare manages its DNS record on deploy). www.bincat.me is handled via CNAME/Redirect.

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BincatLogo from '../components/BincatLogo.astro';
+import { UI } from '../i18n/ui';
+
+const t = UI.en.notFound;
+---
+
+<BaseLayout locale="en" title="404" description={t.message} alternatePath="/es/">
+  <div class="flex flex-col items-center py-12 text-center">
+    <BincatLogo class="h-20 w-auto text-zinc-900 dark:text-zinc-100" />
+    <p class="mt-6 font-mono text-sm font-semibold text-brand-600 dark:text-brand-400">
+      HTTP 404 <span class="text-zinc-400 dark:text-zinc-500">· (RFC 2324: 418)</span>
+    </p>
+    <h1 class="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-100">
+      {t.title}
+    </h1>
+    <p class="mt-2 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+      {t.message}
+    </p>
+    <p lang="es" class="mt-2 max-w-md text-xs leading-relaxed text-zinc-500 dark:text-zinc-500">
+      {UI.es.notFound.message}
+    </p>
+    <div class="mt-6 flex items-center gap-4">
+      <a
+        href="/"
+        class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400"
+      >
+        {t.backHome}
+      </a>
+      <a
+        href="/es/"
+        class="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-surface-dark-elevated"
+      >
+        {UI.es.notFound.backHome}
+      </a>
+    </div>
+  </div>
+</BaseLayout>
