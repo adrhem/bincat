@@ -27,8 +27,6 @@ export const UI = {
       greeting: 'Hello! You found my shop of strange and wonderful things.',
       intro:
         'I’m Adrián, a software engineer building for the web, mobile and self-hosted homelabs. Open-source advocate, music lover, coffee drinker and cat person.',
-      ctaProjects: 'Explore projects',
-      ctaAbout: 'More about me',
       featuredProjects: 'Hand-made curated projects',
       latestPosts: 'Latest writing',
       viewAll: 'View all',
@@ -78,10 +76,8 @@ export const UI = {
     home: {
       greeting: '¡Hola! Encontraste mi tienda de cosas extrañas y maravillosas.',
       intro:
-        'Soy Adrián, ingeniero de software enfocado en web, móvil y homelabs self-hosted. Creyente del open-source, melómano, cafetero y fan de los gatos.',
-      ctaProjects: 'Ver proyectos',
-      ctaAbout: 'Más sobre mí',
-      featuredProjects: 'Proyectos artesanales curados a mano',
+        'Soy Adrián, ingeniero de software enfocado en web, móvil y homelabs self-hosted. Creyente del software libre, melómano, siempre cafeinado y fan de los gatos.',
+      featuredProjects: 'Proyectos artesanales cocinados a mano',
       latestPosts: 'Últimas entradas',
       viewAll: 'Ver todo',
     },
@@ -95,14 +91,14 @@ export const UI = {
     },
     projects: {
       title: 'Proyectos',
-      subtitle: 'Apps open-source, configuraciones self-hosted y herramientas que prefiero construir a pagar otra suscripción.',
+      subtitle: 'Aplicaciones de software libre, configuraciones self-hosted y herramientas que prefiero construir a pagar otra suscripción.',
       source: 'Repositorio en GitHub',
       website: 'Sitio web',
       appStore: 'App Store',
     },
     about: {
       title: 'Acerca de',
-      subtitle: 'Ingeniero de software, creyente del open-source, melómano y apasionado de los homelabs.',
+      subtitle: 'Ingeniero de software, creyente del software libre, melómano y apasionado de los homelabs.',
       whyBincatTitle: '¿Por qué «bincat»?',
       findMeTitle: 'En otros lados',
     },
