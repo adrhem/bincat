@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="p-title-es p-desc-es">
+  <title id="p-title-es">Cómo funciona un LLM: predice lo que sigue, no hace cuentas</title>
+  <desc id="p-desc-es">Infografía editorial que muestra cómo un LLM toma una frase incompleta, asigna probabilidades a la siguiente pieza de texto y no usa una calculadora.</desc>
+
+  <defs>
+    <style>
+      text { font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; fill: #1b1c20; }
+      .headline { font-size: 26px; font-weight: 800; fill: #1b1c20; }
+      .step-num { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; fill: #2f8574; }
+      .step-num-warn { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; fill: #c2410c; }
+      .quote { font-size: 15px; font-weight: 700; fill: #1b1c20; }
+      .tok { font-size: 14px; font-weight: 800; fill: #1b1c20; }
+      .pct { font-size: 13px; font-weight: 800; fill: #1b1c20; }
+      .sub { font-size: 12.5px; font-weight: 600; fill: #3f3f46; }
+      .punch-title { font-size: 16px; font-weight: 800; fill: #1b1c20; }
+      .punch-sub { font-size: 12.5px; font-weight: 600; fill: #3f3f46; }
+      .foot { font-size: 11px; font-weight: 700; fill: #71717a; }
+    </style>
+  </defs>
+
+  <!-- Paper canvas with bold editorial frame -->
+  <rect x="6" y="6" width="868" height="418" rx="18" fill="#1b1c20"/>
+  <rect x="2" y="2" width="868" height="418" rx="18" fill="#f7f5f0" stroke="#1b1c20" stroke-width="3"/>
+
+  <!-- Subtle polka-dot editorial texture in top right corner -->
+  <g fill="#1b1c20" opacity="0.08">
+    <circle cx="780" cy="30" r="2.5"/><circle cx="798" cy="30" r="2.5"/><circle cx="816" cy="30" r="2.5"/><circle cx="834" cy="30" r="2.5"/>
+    <circle cx="780" cy="46" r="2.5"/><circle cx="798" cy="46" r="2.5"/><circle cx="816" cy="46" r="2.5"/><circle cx="834" cy="46" r="2.5"/>
+    <circle cx="780" cy="62" r="2.5"/><circle cx="798" cy="62" r="2.5"/><circle cx="816" cy="62" r="2.5"/><circle cx="834" cy="62" r="2.5"/>
+  </g>
+
+  <!-- Header badge + title -->
+  <rect x="34" y="26" width="178" height="24" rx="6" fill="#f4c452" stroke="#1b1c20" stroke-width="2"/>
+  <text x="123" y="42" text-anchor="middle" class="badge">CÓMO FUNCIONA UN LLM</text>
+  <text x="34" y="84" class="headline">Predice lo que sigue. No hace cuentas.</text>
+
+  <!-- PANEL 1: INPUT -->
+  <g transform="translate(34, 114)">
+    <!-- Solid offset shadow -->
+    <rect x="5" y="5" width="234" height="248" rx="14" fill="#1b1c20"/>
+    <rect x="0" y="0" width="234" height="248" rx="14" fill="#ffffff" stroke="#1b1c20" stroke-width="2.5"/>
+
+    <text x="18" y="28" class="step-num">1 · TU MENSAJE</text>
+
+    <!-- Cute editorial invoice + chat doodle -->
+    <g transform="translate(18, 44)">
+      <rect x="0" y="0" width="46" height="54" rx="5" fill="#fef3c7" stroke="#1b1c20" stroke-width="2.2"/>
+      <line x1="9" y1="14" x2="37" y2="14" stroke="#1b1c20" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="9" y1="24" x2="31" y2="24" stroke="#1b1c20" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="9" y1="34" x2="35" y2="34" stroke="#2f8574" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="44" cy="46" r="12" fill="#2eae82" stroke="#1b1c20" stroke-width="2.2"/>
+      <text x="44" y="51" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">$</text>
+    </g>
+
+    <!-- Speech bubble -->
+    <rect x="18" y="116" width="198" height="76" rx="10" fill="#f0fdf9" stroke="#1b1c20" stroke-width="2.2"/>
+    <text x="28" y="144" class="quote">«El total de las</text>
+    <text x="28" y="170" class="quote">facturas es de</text>
+    <rect x="136" y="153" width="54" height="24" rx="6" fill="#f4c452" stroke="#1b1c20" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="163" y="170" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1c20">¿...?</text>
+    <text x="196" y="170" class="quote">»</text>
+
+    <text x="18" y="224" class="sub">El texto entra en piezas</text>
+    <text x="18" y="240" class="sub">llamadas tokens.</text>
+  </g>
+
+  <!-- Hand-drawn-style arrow 1 -> 2 -->
+  <path d="M 276 236 Q 294 226 308 236" fill="none" stroke="#1b1c20" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 301 228 L 311 236 L 300 243" fill="none" stroke="#1b1c20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- PANEL 2: PREDICTION -->
+  <g transform="translate(318, 114)">
+    <rect x="5" y="5" width="302" height="248" rx="14" fill="#1b1c20"/>
+    <rect x="0" y="0" width="302" height="248" rx="14" fill="#ffffff" stroke="#1b1c20" stroke-width="2.5"/>
+
+    <text x="18" y="28" class="step-num">2 · ESTIMA PROBABILIDADES</text>
+
+    <!-- Option 1 (winner) -->
+    <text x="18" y="64" class="tok">"$48,250"</text>
+    <rect x="108" y="48" width="134" height="22" rx="6" fill="#e4e4e7" stroke="#1b1c20" stroke-width="2"/>
+    <rect x="108" y="48" width="90" height="22" rx="6" fill="#2eae82" stroke="#1b1c20" stroke-width="2"/>
+    <text x="252" y="64" class="pct">42 %</text>
+
+    <!-- Option 2 -->
+    <text x="18" y="108" class="tok">"$48,520"</text>
+    <rect x="108" y="92" width="134" height="22" rx="6" fill="#e4e4e7" stroke="#1b1c20" stroke-width="2"/>
+    <rect x="108" y="92" width="56" height="22" rx="6" fill="#7ad3be" stroke="#1b1c20" stroke-width="2"/>
+    <text x="252" y="108" class="pct">26 %</text>
+
+    <!-- Option 3 -->
+    <text x="18" y="152" class="tok">"cerca de"</text>
+    <rect x="108" y="136" width="134" height="22" rx="6" fill="#e4e4e7" stroke="#1b1c20" stroke-width="2"/>
+    <rect x="108" y="136" width="34" height="22" rx="6" fill="#f4c452" stroke="#1b1c20" stroke-width="2"/>
+    <text x="252" y="152" class="pct">15 %</text>
+
+    <!-- Stamp pill -->
+    <rect x="18" y="182" width="266" height="46" rx="10" fill="#fef3c7" stroke="#1b1c20" stroke-width="2"/>
+    <text x="151" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#1b1c20">Elige la pieza más verosímil</text>
+    <text x="151" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="#3f3f46">y repite, palabra por palabra.</text>
+  </g>
+
+  <!-- Not-connected / vs separator 2 -> 3 -->
+  <path d="M 628 236 L 652 236" fill="none" stroke="#e05a3a" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round"/>
+
+  <!-- PANEL 3: NO CALCULATOR PUNCHLINE -->
+  <g transform="translate(658, 114)">
+    <rect x="5" y="5" width="184" height="248" rx="14" fill="#1b1c20"/>
+    <rect x="0" y="0" width="184" height="248" rx="14" fill="#fde8e1" stroke="#1b1c20" stroke-width="2.5"/>
+
+    <text x="18" y="28" class="step-num-warn">OJO CON ESTO</text>
+
+    <!-- Pictoline-style crossed-out calculator doodle -->
+    <g transform="translate(48, 46)">
+      <circle cx="44" cy="48" r="44" fill="#ffffff" stroke="#1b1c20" stroke-width="2.2"/>
+      <!-- Calculator body -->
+      <rect x="21" y="18" width="46" height="60" rx="7" fill="#3f3f46" stroke="#1b1c20" stroke-width="2.2"/>
+      <!-- Screen -->
+      <rect x="27" y="25" width="34" height="14" rx="3" fill="#d1fae5" stroke="#1b1c20" stroke-width="1.8"/>
+      <!-- Buttons -->
+      <rect x="27" y="45" width="8" height="7" rx="1.5" fill="#f7f5f0"/>
+      <rect x="39" y="45" width="8" height="7" rx="1.5" fill="#f7f5f0"/>
+      <rect x="51" y="45" width="10" height="7" rx="1.5" fill="#f4c452"/>
+      <rect x="27" y="56" width="8" height="7" rx="1.5" fill="#f7f5f0"/>
+      <rect x="39" y="56" width="8" height="7" rx="1.5" fill="#f7f5f0"/>
+      <rect x="51" y="56" width="10" height="16" rx="1.5" fill="#2eae82"/>
+      <rect x="27" y="66" width="20" height="6" rx="1.5" fill="#f7f5f0"/>
+      <!-- Bold red slash -->
+      <line x1="12" y1="80" x2="76" y2="16" stroke="#e05a3a" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="12" y1="80" x2="76" y2="16" stroke="#1b1c20" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+    </g>
+
+    <text x="92" y="168" text-anchor="middle" class="punch-title">Sin calculadora</text>
+    <text x="92" y="192" text-anchor="middle" class="punch-sub">Un número mal</text>
+    <text x="92" y="209" text-anchor="middle" class="punch-sub">suena igual de</text>
+    <text x="92" y="226" text-anchor="middle" class="punch-sub">convincente.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="34" y="398" class="foot">bincat.me · Serie de IA práctica para procesos (01/12)</text>
+</svg>
