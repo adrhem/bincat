@@ -76,6 +76,10 @@ test('every generated HTML page has valid lang, title, and no broken internal li
       if (target.startsWith('//')) continue;
       assert.ok(served(target), `${relPath}: broken internal target ${target}`);
     }
+
+    for (const [, audioSrc] of html.matchAll(/<audio[^>]*\ssrc="([^"]+)"/g)) {
+      assert.match(audioSrc, /^https:\/\//, `${relPath}: audio src should be HTTPS (${audioSrc})`);
+    }
   }
 });
 
