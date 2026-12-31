@@ -17,7 +17,7 @@ Alguien en la oficina —o tú mismo, con el café todavía tibio— copia todo 
 
 El problema es que esa suma puede estar mal por 270 pesos. Y no hay ninguna señal de alarma en la pantalla.
 
-Cuando alguien te vende la inteligencia artificial como un «cerebro digital que todo lo sabe», ese error se siente como una traición o un fallo raro del programa. Cuando entiendes qué es realmente un **LLM**, te das cuenta de que el sistema hizo exactamente aquello para lo que fue diseñado.
+He visto este mismo tropiezo trabajando tanto en agencias mexicanas como en equipos de ingeniería en empresas FAANG en Estados Unidos: cuando te venden la inteligencia artificial como un «cerebro digital que todo lo sabe», ese error se siente como una traición o un fallo raro del programa. Cuando entiendes qué es realmente un **LLM**, te das cuenta de que el sistema hizo exactamente aquello para lo que fue diseñado.
 
 ## Qué es un LLM, al chile
 
@@ -32,6 +32,8 @@ Si quieres una imagen mental que te sirva para toda esta serie, quédate con est
 Para entender por qué importa esa distinción, basta mirar qué pasa por dentro cuando escribes una pregunta. El modelo divide tu texto en pequeñas piezas llamadas **tokens** (palabras, sílabas o signos de puntuación) y, a partir de patrones aprendidos durante su entrenamiento, calcula qué pieza tiene más probabilidad de venir después. Luego repite el proceso, pieza por pieza, a toda velocidad.
 
 No «piensa» el resultado de una suma como tú en una libreta ni consulta un registro oficial en el fondo de su cabeza. Estima qué respuesta encaja mejor con el patrón de todo lo que le diste y de todo lo que leyó alguna vez.
+
+*(Un paréntesis práctico sobre tokens: mucha gente duda si conviene escribirle en inglés en vez de español porque el español suele dividirse en un poco más de tokens. En la práctica, para tu trabajo diario no hace ninguna diferencia real. Yo trabajo con IA en español todo el tiempo —y hasta armo instrucciones donde le pido comentarios listos para copiar en ambos idiomas—; vale mucho más pensar y leer con claridad en el idioma donde te sientes cómodo que pelearte con el inglés por ahorrar unos cuantos tokens).*
 
 ![Infografía editorial que muestra cómo un LLM toma una frase incompleta, estima probabilidades para la siguiente pieza de texto y no tiene calculadora](/images/blog/what-is-an-llm/predict-es.svg)
 
@@ -57,6 +59,8 @@ No es un defecto accidental que alguien olvidó arreglar; es la consecuencia dir
 ## Qué hace muy bien (y dónde te mete en problemas)
 
 En cuanto dejas de pedirle certezas absolutas y lo pones a hacer lo que sí sabe —leer y ordenar texto hecho un desmadre—, cambia la película por completo.
+
+Un ejemplo real que hice hace poco: estaba investigando a mi público objetivo para una app de facturación. Usé Gemini para explorar Google Trends, luego busqué manualmente «factura» en TikTok, pegué esos resultados desordenados en el mismo chat y le pedí una aproximación de tendencias y qué conclusiones podía sacar. Ahí el modelo brilló porque no le pedí una cifra determinista ni un estudio estadístico exacto: le entregué ruido humano y le pedí una brújula rápida.
 
 ### Donde un LLM sí brilla
 
@@ -89,7 +93,7 @@ Guarda esta lámina para tu operación de los próximos días. Es el resumen vis
 
 ![Infografía comparativa de cinco tareas semanales donde un LLM sí brilla frente a cinco donde confiar a ciegas genera errores](/images/blog/what-is-an-llm/yes-no-es.svg)
 
-La próxima vez que abras un chat de IA en la semana, échale un ojo primero al lado rojo antes de dar Enter. Solo con eso te ahorras la mayoría de los sustos.
+**Te dejo un reto corto esta semana:** la próxima vez que abras un chat de IA, échale un ojo primero al lado rojo antes de dar Enter. Y si quieres contarme cómo te fue —en qué tarea sí te quitó chamba de encima o cuál ha sido la alucinación más descarada que te ha aventado una IA en el trabajo—, déjalo en los comentarios de [YouTube (@bincatme)](https://www.youtube.com/@bincatme) o escríbeme por [LinkedIn](https://www.linkedin.com/in/adrhem/). Leer casos reales me sirve muchísimo para afinar las siguientes entregas.
 
 ---
 
@@ -103,11 +107,11 @@ En la **Parte 2** veremos por qué separar lo probabilístico de lo determinista
 
 ## Transparencia y recursos
 
-- **Versión en video:** *Próximamente en YouTube* *(se añadirá el enlace aquí en cuanto esté publicado, producido a partir de este artículo)*.
+- **Versión en audio (podcast):** *Próximamente disponible directo en este artículo y en [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme)* *(generado con Google NotebookLM a partir de este texto)*.
 - **Diagramas explicativos:** [`predict-es.svg`](/images/blog/what-is-an-llm/predict-es.svg) y [`yes-no-es.svg`](/images/blog/what-is-an-llm/yes-no-es.svg), generados en SVG editorial para este artículo.
 
 <details>
-<summary>Ver herramientas y prompts usados en imágenes y video</summary>
+<summary>Ver herramientas y prompts usados en imágenes, diagramas y audio</summary>
 
 - **Imagen de portada** (`Nano Banana / image-generator`):
   > Minimalist editorial illustration in modern magazine style (similar to Stripe Press and The New Yorker editorial art), wide 16:9 composition, strictly no text, no letters, and no numbers anywhere in the image. On a clean warm off-white desk seen from a gentle elevated angle, a chaotic stack of loose paper invoices, scattered sticky notes, and folders on the left flows into an orderly sequence of neatly sorted index cards and structured document sheets in the center, linked by subtle emerald-teal dotted arcs (#2eae82 and #2f8574) suggesting pattern prediction. Resting slightly apart on the far right corner, clearly separate from the document flow, sits a classic charcoal-gray mechanical desk calculator with a small ceramic coffee cup beside it. Clean geometric shapes, soft matte paper grain texture, muted slate (#23252b), warm cream (#f7f5f0), emerald teal (#2eae82), and subtle terracotta accents. No glowing neon, no sci-fi brains, no robots, no typography or illegible text.
@@ -115,6 +119,6 @@ En la **Parte 2** veremos por qué separar lo probabilístico de lo determinista
   > Simplifica el diagrama mental para que tenga menos texto y separa los conceptos en dos SVG editoriales bilingües (ES/EN) con estilo viñeta / Pictoline geométrico (fondo papel crema `#f7f5f0`, trazos gruesos `#1b1c20`, sombras sólidas desplazadas, paleta esmeralda `#2eae82`, terracota `#e05a3a` y mostaza `#f4c452`, nada de tarjetas genéricas de software):
   > 1. `predict-es.svg` / `predict-en.svg`: solo la entrada incompleta → estimación de probabilidades de la siguiente pieza de texto → remate visual de «sin calculadora» con ilustración vectorial de calculadora tachada.
   > 2. `yes-no-es.svg` / `yes-no-en.svg`: filtro semanal comparativo en dos columnas («SÍ brilla aquí» vs. «NO confíes a ciegas») con 5 tareas cortas, mini-íconos vectoriales y franja inferior con la regla rápida de 10 segundos.
-- **Video de YouTube:** *Pendiente de producción (se documentará herramienta y prompt exacto aquí en cuanto se publique)*.
+- **Audio / Podcast** (`Google NotebookLM — Audio Overview`): *Pendiente de producción (se documentarán las instrucciones exactas aquí en cuanto se publique)*.
 
 </details>

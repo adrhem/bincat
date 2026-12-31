@@ -17,7 +17,7 @@ Someone on the team—or you, before the coffee has even kicked in—copies the 
 
 The catch is that the total can easily be off by $270. And nothing on the screen blinks red to warn you.
 
-If someone sold you AI as an all-knowing digital brain, that error feels like a fluke or a broken app. Once you understand what an **LLM** actually is, you realize the system did precisely what it was built to do.
+I’ve seen this exact same mistake working everywhere from Mexican agencies to engineering teams at FAANG companies in the US: if someone sold you AI as an all-knowing digital brain, that error feels like a fluke or a broken app. Once you understand what an **LLM** actually is, you realize the system did precisely what it was built to do.
 
 ## What an LLM actually is, straight up
 
@@ -32,6 +32,8 @@ If you want one mental model to carry through this entire series, make it this o
 To see why that matters, look at what happens under the hood when you type a request. The model breaks your input into small chunks called **tokens** (words, word fragments, or punctuation) and, based on patterns learned during training, estimates which chunk is most likely to come next. Then it repeats that estimate, piece by piece, at high speed.
 
 It is not adding numbers down a column the way you would on scratch paper, nor is it looking up an authoritative ledger in the back of its mind. It is predicting which string of text best fits the pattern of what you gave it and what it has seen before.
+
+*(Quick practical aside on tokens: bilingual folks often ask whether prompting in English beats Spanish—or other languages—because non-English text splits into slightly more tokens. In day-to-day work, it barely makes a difference. I work with AI in Spanish all the time and even keep reusable prompts that output ready-to-paste notes in both languages. Thinking clearly in the language you’re sharpest in beats fighting English just to shave off a few tokens.)*
 
 ![Editorial infographic showing how an LLM takes an incomplete prompt, estimates probabilities for the next chunk of text, and has no built-in calculator](/images/blog/what-is-an-llm/predict-en.svg)
 
@@ -57,6 +59,8 @@ This isn’t a bug an engineer forgot to patch; it is a direct side effect of op
 ## What it’s actually great at—and where it burns you
 
 Once you stop asking an LLM for absolute precision and start using it for what it’s built for—reading and wrangling messy text—it stops feeling brittle and starts feeling genuinely useful.
+
+A real example from my own desk recently: while researching an invoicing app, I used Gemini to explore Google Trends, then manually searched TikTok for invoicing topics, pasted those messy results into the same chat, and asked for rough trends and takeaways. The model shined there because I wasn’t asking for deterministic statistics—I handed it noisy human signals and asked for a fast compass.
 
 ### Where an LLM shines
 
@@ -89,7 +93,7 @@ Save this sheet for the next few workdays. It is the quick visual split between 
 
 ![Editorial comparison graphic contrasting five workweek tasks where an LLM shines against five tasks where blind trust causes silent errors](/images/blog/what-is-an-llm/yes-no-en.svg)
 
-Next time you open an AI chat this week, glance at the red side before you hit Enter. That single habit spares you most of the painful surprises.
+**A quick challenge for your week:** next time you open an AI chat, glance at the red side before you hit Enter. And if you want to share how it went—which task actually took weight off your plate, or the boldest hallucination an AI has ever handed you at work—drop it in the comments on [YouTube (@bincatme)](https://www.youtube.com/@bincatme) or message me on [LinkedIn](https://www.linkedin.com/in/adrhem/). Real stories from readers directly shape the rest of this series.
 
 ---
 
@@ -103,11 +107,11 @@ In **Part 2**, we’ll look at why separating probabilistic work from determinis
 
 ## Transparency & resources
 
-- **Video version:** *Coming soon on YouTube* *(the link will be added here once published, generated from this article)*.
+- **Audio / Podcast version:** *Coming soon directly in this post and on [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme)* *(generated with Google NotebookLM from this article)*.
 - **Concept diagrams:** [`predict-en.svg`](/images/blog/what-is-an-llm/predict-en.svg) and [`yes-no-en.svg`](/images/blog/what-is-an-llm/yes-no-en.svg), generated as editorial SVGs for this post.
 
 <details>
-<summary>Tools and prompts used for images and video</summary>
+<summary>Tools and prompts used for images, diagrams, and audio</summary>
 
 - **Cover illustration** (`Nano Banana / image-generator`):
   > Minimalist editorial illustration in modern magazine style (similar to Stripe Press and The New Yorker editorial art), wide 16:9 composition, strictly no text, no letters, and no numbers anywhere in the image. On a clean warm off-white desk seen from a gentle elevated angle, a chaotic stack of loose paper invoices, scattered sticky notes, and folders on the left flows into an orderly sequence of neatly sorted index cards and structured document sheets in the center, linked by subtle emerald-teal dotted arcs (#2eae82 and #2f8574) suggesting pattern prediction. Resting slightly apart on the far right corner, clearly separate from the document flow, sits a classic charcoal-gray mechanical desk calculator with a small ceramic coffee cup beside it. Clean geometric shapes, soft matte paper grain texture, muted slate (#23252b), warm cream (#f7f5f0), emerald teal (#2eae82), and subtle terracotta accents. No glowing neon, no sci-fi brains, no robots, no typography or illegible text.
@@ -115,6 +119,6 @@ In **Part 2**, we’ll look at why separating probabilistic work from determinis
   > Simplify the mental-model diagram to use less text and split the concepts into two bilingual (ES/EN) editorial SVGs in a geometric Pictoline / print-vignette style (warm paper canvas `#f7f5f0`, bold `#1b1c20` outlines, solid offset shadows, emerald `#2eae82`, terracotta `#e05a3a`, and mustard `#f4c452` accents—no generic SaaS UI cards):
   > 1. `predict-es.svg` / `predict-en.svg`: only the incomplete prompt → probability estimates for the next chunk of text → visual “no calculator” punchline with a crossed-out vector calculator icon.
   > 2. `yes-no-es.svg` / `yes-no-en.svg`: two-column workweek filter (“YES, it shines here” vs. “DON’T trust blindly”) with 5 concise pairs, mini vector icons, and a bottom bar with the 10-second rule.
-- **YouTube video:** *Pending production (exact tool and prompt will be documented here once published)*.
+- **Audio / Podcast** (`Google NotebookLM — Audio Overview`): *Pending production (exact instructions will be documented here once published)*.
 
 </details>
