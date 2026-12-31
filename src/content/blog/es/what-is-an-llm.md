@@ -4,6 +4,8 @@ description: "Un modelo de lenguaje no es una calculadora ni una enciclopedia in
 pubDate: 2026-12-30
 tags: ["ia", "procesos", "llm"]
 draft: false
+audioUrl: "https://media.bincat.me/blog/what-is-an-llm/audio-es.mp3"
+audioDuration: "16 min"
 ---
 
 > **Serie: IA práctica para procesos (Parte 1 de 12)**
@@ -107,7 +109,7 @@ En la **Parte 2** veremos por qué separar lo probabilístico de lo determinista
 
 ## Transparencia y recursos
 
-- **Versión en audio (podcast):** *Próximamente disponible directo en este artículo y en [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme)* *(generado con Google NotebookLM a partir de este texto)*.
+- **Versión en audio (podcast):** disponible arriba en este artículo (16 min) y próximamente en [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme) *(generado con Google NotebookLM a partir de este texto)*.
 - **Diagramas explicativos:** [`predict-es.svg`](/images/blog/what-is-an-llm/predict-es.svg) y [`yes-no-es.svg`](/images/blog/what-is-an-llm/yes-no-es.svg), generados en SVG editorial para este artículo.
 
 <details>
@@ -119,6 +121,7 @@ En la **Parte 2** veremos por qué separar lo probabilístico de lo determinista
   > Simplifica el diagrama mental para que tenga menos texto y separa los conceptos en dos SVG editoriales bilingües (ES/EN) con estilo viñeta / Pictoline geométrico (fondo papel crema `#f7f5f0`, trazos gruesos `#1b1c20`, sombras sólidas desplazadas, paleta esmeralda `#2eae82`, terracota `#e05a3a` y mostaza `#f4c452`, nada de tarjetas genéricas de software):
   > 1. `predict-es.svg` / `predict-en.svg`: solo la entrada incompleta → estimación de probabilidades de la siguiente pieza de texto → remate visual de «sin calculadora» con ilustración vectorial de calculadora tachada.
   > 2. `yes-no-es.svg` / `yes-no-en.svg`: filtro semanal comparativo en dos columnas («SÍ brilla aquí» vs. «NO confíes a ciegas») con 5 tareas cortas, mini-íconos vectoriales y franja inferior con la regla rápida de 10 segundos.
-- **Audio / Podcast** (`Google NotebookLM — Audio Overview`): *Pendiente de producción (se documentarán las instrucciones exactas aquí en cuanto se publique)*.
+- **Audio / Podcast** (`Google NotebookLM — Audio Overview`):
+  > Conversación directa y práctica en español latinoamericano (sin sonar corporativos ni exagerar con "la revolución de la IA") dirigida a dueños de PyMEs, gente de oficina y estudiantes universitarios. Aterricen rápido la analogía central (alguien muy veloz que leyó millones de libros pero no tiene calculadora ni se acuerda de ti en el siguiente chat), expliquen por qué las alucinaciones no son "mentiras" sino predicción verosímil, mencionen brevemente el paréntesis de que no hace falta escribirle en inglés por los tokens y el ejemplo real de la app de facturación con Google Trends y TikTok, y cierren con la regla de 10 segundos y el reto de revisar el filtro rojo/verde esta semana. Manténganlo ágil, cercano y alrededor de 6–8 minutos.
 
 </details>

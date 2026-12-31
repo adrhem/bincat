@@ -4,6 +4,8 @@ description: "A language model is neither a calculator nor an infallible encyclo
 pubDate: 2026-12-30
 tags: ["ai", "processes", "llm"]
 draft: false
+audioUrl: "https://media.bincat.me/blog/what-is-an-llm/audio-en.mp3"
+audioDuration: "23 min"
 ---
 
 > **Series: Practical AI for Workflows (Part 1 of 12)**
@@ -107,7 +109,7 @@ In **Part 2**, we’ll look at why separating probabilistic work from determinis
 
 ## Transparency & resources
 
-- **Audio / Podcast version:** *Coming soon directly in this post and on [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme)* *(generated with Google NotebookLM from this article)*.
+- **Audio / Podcast version:** available at the top of this post (23 min) and coming soon on [YouTube Podcasts (@bincatme)](https://www.youtube.com/@bincatme) *(generated with Google NotebookLM from this article)*.
 - **Concept diagrams:** [`predict-en.svg`](/images/blog/what-is-an-llm/predict-en.svg) and [`yes-no-en.svg`](/images/blog/what-is-an-llm/yes-no-en.svg), generated as editorial SVGs for this post.
 
 <details>
@@ -119,6 +121,7 @@ In **Part 2**, we’ll look at why separating probabilistic work from determinis
   > Simplify the mental-model diagram to use less text and split the concepts into two bilingual (ES/EN) editorial SVGs in a geometric Pictoline / print-vignette style (warm paper canvas `#f7f5f0`, bold `#1b1c20` outlines, solid offset shadows, emerald `#2eae82`, terracotta `#e05a3a`, and mustard `#f4c452` accents—no generic SaaS UI cards):
   > 1. `predict-es.svg` / `predict-en.svg`: only the incomplete prompt → probability estimates for the next chunk of text → visual “no calculator” punchline with a crossed-out vector calculator icon.
   > 2. `yes-no-es.svg` / `yes-no-en.svg`: two-column workweek filter (“YES, it shines here” vs. “DON’T trust blindly”) with 5 concise pairs, mini vector icons, and a bottom bar with the 10-second rule.
-- **Audio / Podcast** (`Google NotebookLM — Audio Overview`): *Pending production (exact instructions will be documented here once published)*.
+- **Audio / Podcast** (`Google NotebookLM — Audio Overview`):
+  > Keep this a sharp, grounded conversation—zero AI hype, no corporate fluff—aimed at small-business owners, 9-to-5 ops/finance folks, and college students. Anchor on the core mental model (a fast reader of millions of books with no calculator and no memory between chats), explain why hallucinations happen by design rather than "lying," highlight the quick bilingual note on tokens and the real invoicing-app research example (Google Trends + TikTok), and close with the 10-second rule plus the workweek challenge. Keep it conversational, crisp, and around 6–8 minutes.
 
 </details>
