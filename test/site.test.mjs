@@ -76,14 +76,19 @@ test('every generated HTML page has valid lang, title, and no broken internal li
       if (target.startsWith('//')) continue;
       assert.ok(served(target), `${relPath}: broken internal target ${target}`);
     }
+
+    for (const [, audioSrc] of html.matchAll(/<audio[^>]*\ssrc="([^"]+)"/g)) {
+      assert.match(audioSrc, /^https:\/\//, `${relPath}: audio src should be HTTPS (${audioSrc})`);
+    }
   }
 });
 
-test('home pages include GitHub and LinkedIn links and valid manifest icons', () => {
+test('home pages include GitHub, LinkedIn, and YouTube links and valid manifest icons', () => {
   for (const page of ['index.html', 'es/index.html']) {
     const html = readFileSync(join(DIST_DIR, page), 'utf8');
     assert.ok(html.includes('https://github.com/adrhem'), `${page}: missing GitHub link`);
     assert.ok(html.includes('https://www.linkedin.com/in/adrhem/'), `${page}: missing LinkedIn link`);
+    assert.ok(html.includes('https://www.youtube.com/@bincatme'), `${page}: missing YouTube link`);
   }
 
   const manifest = JSON.parse(readFileSync(join(DIST_DIR, 'site.webmanifest'), 'utf8'));

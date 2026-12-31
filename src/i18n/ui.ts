@@ -8,6 +8,7 @@ export const SITE = {
   url: 'https://bincat.me',
   github: 'https://github.com/adrhem',
   linkedin: 'https://www.linkedin.com/in/adrhem/',
+  youtube: 'https://www.youtube.com/@bincatme',
 } as const;
 
 export const UI = {
@@ -38,6 +39,8 @@ export const UI = {
       rss: 'RSS feed',
       publishedOn: 'Published',
       empty: 'Nothing written yet. Check back after another cup of coffee.',
+      audioTitle: 'Listen to this post (podcast)',
+      audioNote: 'Audio generated with Google NotebookLM',
     },
     projects: {
       title: 'Projects',
@@ -89,6 +92,8 @@ export const UI = {
       rss: 'Feed RSS',
       publishedOn: 'Publicado el',
       empty: 'Todavía no hay nada escrito. Vuelve después de otro café.',
+      audioTitle: 'Escuchar este artículo (podcast)',
+      audioNote: 'Audio generado con Google NotebookLM',
     },
     projects: {
       title: 'Proyectos',

@@ -1,0 +1,47 @@
+---
+import { UI, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  src: string;
+  duration?: string;
+}
+
+const { locale, src, duration } = Astro.props;
+const t = UI[locale].blog;
+---
+
+<aside
+  aria-label={t.audioTitle}
+  class="mt-6 rounded-xl border border-zinc-200/80 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-surface-dark-elevated/80"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <svg
+        class="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+      </svg>
+      <span>{t.audioTitle}</span>
+      {
+        duration && (
+          <span class="rounded-md bg-zinc-200/70 px-1.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+            {duration}
+          </span>
+        )
+      }
+    </div>
+    <span class="text-xs text-zinc-500 dark:text-zinc-400">{t.audioNote}</span>
+  </div>
+
+  <audio controls preload="metadata" src={src} class="mt-3 w-full">
+    <a href={src}>{t.audioTitle}</a>
+  </audio>
+</aside>
